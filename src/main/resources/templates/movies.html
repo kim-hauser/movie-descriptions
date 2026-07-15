@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>AI Movie Descriptions</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+
+<body>
+<main class="container">
+
+    <section class="hero-section">
+
+        <p class="hero-eyebrow">
+            AI-POWERED MOVIE LIBRARY
+        </p>
+
+        <h1>ReelAI</h1>
+
+        <p class="hero-text">
+            Discover, catalog, and generate spoiler-free movie summaries
+            powered by Google Gemini.
+        </p>
+
+        <div class="hero-divider"></div>
+
+    </section>
+
+    <section class="form-section">
+
+        <h2>Add a Movie</h2>
+
+        <form th:action="@{/movies}" method="post">
+
+            <div class="form-group">
+                <label for="title">Movie Title</label>
+
+                <input
+                        id="title"
+                        name="title"
+                        type="text"
+                        placeholder="Submit A Movie Title"
+                        required>
+            </div>
+
+            <div class="form-group">
+                <label for="rating">Rating</label>
+
+                <select
+                        id="rating"
+                        name="rating"
+                        required>
+
+                    <option value="">Choose a rating</option>
+                    <option value="G">G</option>
+                    <option value="PG">PG</option>
+                    <option value="PG-13">PG-13</option>
+                    <option value="R">R</option>
+                    <option value="Unrated">Unrated</option>
+
+                </select>
+            </div>
+
+            <div class="button-group">
+                <button type="submit">
+                    Add Movie
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+    <section class="movie-section">
+        <h2>Movies</h2>
+
+        <p th:if="${movies.isEmpty()}">
+            No movies have been added yet.
+        </p>
+
+        <article
+                class="movie-card"
+                th:each="movie : ${movies}"
+        >
+            <h3 th:text="${movie.title}">
+                Movie title
+            </h3>
+
+            <p>
+                <strong>Rating:</strong>
+                <span th:text="${movie.rating}">
+                    PG
+                </span>
+            </p>
+
+            <p th:text="${movie.description}">
+                AI-generated description
+            </p>
+        </article>
+
+    </section>
+
+</main>
+
+</body>
+</html>
